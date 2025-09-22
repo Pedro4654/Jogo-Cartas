@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue Lock</title>
+    <link rel="icon" href="img/simbolo.png" type="image/png">
+
+    <!-- Fonte -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="estilo.css">
+    <link rel="stylesheet" href="btn.css">
+    <link rel="stylesheet" href="imgs.css">
+    <link rel="stylesheet" href="config.css">
+</head>
+
+<body class="fundo">
+
+<nav class="menu">
+    <div class="menu">
+        <img class="logo" src="img/simbolo.png" alt="logo">
+    </div>
+</nav>
+
+<button class="button2" id="btn-config">
+    <img src="img/config.png" alt="">
+</button>
+
+<!-- Carrossel -->
+<div class="imgs">
+    <img src="img/fundo1.png" alt="">
+    <img src="img/fundo2.png" alt="">
+    <img src="img/fundo3.png" alt="">
+
+    <div class="area-clique area-esquerda"></div>
+    <div class="area-clique area-direita"></div>
+</div>
+
+<!-- Botões do Menu Principal -->
+<div class="botao">
+    <button class="seta setae" id="seta-esquerda">
+        <img src="img/setae.png" alt="Voltar">
+    </button>
+
+    <div class="opcoes-container">
+        <button class="opcao campanha-btn ativo" data-modo="campanha">CAMPANHA</button>
+        <button class="opcao versus-btn" data-modo="versus">JOGO RÁPIDO</button>
+    </div>
+
+    <button class="seta setad" id="seta-direita">
+        <img src="img/setad.png" alt="Avançar">
+    </button>
+</div>
+
+<!-- Modal Entrada de Nome -->
+<div class="modal" id="modal-nome">
+    <div class="modal-conteudo">
+        <button class="ajuda-btn" id="abrir-ajuda">
+            <img src="img/ajuda.png" alt="">
+            Tutorial
+        </button>
+        
+        <h2 id="modo-titulo">Modo Campanha</h2>
+        
+        <input type="text" id="nome-jogador" placeholder="Como devemos chama-lo">
+        
+        <div class="modos-container">
+            <button class="modo" id="iniciar-jogo">
+                INICIAR
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Configurações -->
+<div class="modal-config" id="modal-config">
+    <button class="fechar-config" id="fechar-config"></button>
+    <div class="config-conteudo">
+        <!-- Sidebar -->
+        <div class="config-sidebar">
+            <div class="config-categoria ativo" data-categoria="audio">
+                <img src="img/som.png" alt="Áudio">
+                <span>Áudio</span>
+            </div>
+            <div class="config-categoria" data-categoria="video">
+                <img src="img/brilho.png" alt="Vídeo">
+                <span>Vídeo</span>
+            </div>
+            <div class="config-categoria" data-categoria="ajuda">
+                <img src="img/ajuda.png" alt="Ajuda">
+                <span>Ajuda</span>
+            </div>
+        </div>
+        
+        <!-- Conteúdo Principal -->
+        <div class="config-principal">
+            <!-- Seção de Áudio -->
+            <div class="config-secao ativo" id="secao-audio">
+                <h2 class="config-titulo">Configurações de Áudio</h2>
+                <div class="conteudo-secao">
+                    <div class="controle-audio">
+                        <label for="volume-musica">Volume da Música</label>
+                        <input type="range" id="volume-musica" min="0" max="100" value="70">
+                        <span id="valor-volume">50</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção de Vídeo -->
+            <div class="config-secao" id="secao-video">
+                <h2 class="config-titulo">Configurações de Vídeo</h2>
+                <div class="conteudo-secao">
+                    <div class="controle-video">
+                        <label for="brilho-tela">Brilho da Tela</label>
+                        <input type="range" id="brilho-tela" min="20" max="100" value="80">
+                        <span id="valor-brilho">100</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Seção de Ajuda -->
+            <div class="config-secao" id="secao-ajuda">
+                <h2 class="config-titulo">Tutorial</h2>
+        
+                <!-- Grupo Campanha -->
+                <div class="tutorial-grupo">
+                    <h3 class="titulo-grupo">Campanha</h3>
+        
+                    <div class="tutorial-passo">
+                        <span class="numero-passo">1º Passo:</span>
+                        <p>Ao iniciar, você terá a escolha de 5 times.</p>
+                    </div>
+        
+                    <div class="tutorial-passo">
+                        <span class="numero-passo">2º Passo:</span>
+                        <p>Depois de selecionar um dos times, haverá um caminho que você irá percorrer; ao vencer um time, você avançará, mas se perder permanecerá na mesma fase.</p>
+                    </div>
+        
+                    <div class="tutorial-passo">
+                        <span class="numero-passo">3º Passo:</span>
+                        <p>Durante o jogo, aparecerá o time que você selecionou, e você poderá escolher um dos personagens.</p>
+                    </div>
+        
+                    <div class="tutorial-passo">
+                        <span class="numero-passo">4º Passo:</span>
+                        <p>Você deve selecionar o personagem de acordo com a especificação: <b>VEL</b>(Velocidade), <b>CHU</b>(Chute), <b>PAS</b>(Passe), <b>DRI</b>(Drible), <b>FIS</b>(Fisico), <b>DEF</b>(Defesa), <b>VJ</b>(Visão de Jogo).</p>
+                    </div>
+        
+                    <div class="tutorial-passo">
+                        <span class="numero-passo">5º Passo:</span>
+                        <p>Depois de selecionar o personagem conforme a especificação, você jogará para ver se venceu. Se ganhar, a soma de seus pontos aumentará em um; se perder, permanecerá a mesma.</p>
+                    </div>
+                </div>
+        
+                <!-- Linha separadora -->
+                <div class="linha-separadora"></div>
+        
+                <!-- Grupo Jogo Rápido -->
+                <div class="tutorial-grupo">
+                    <h3 class="titulo-grupo">Jogo Rápido</h3>
+        
+                    <div class="tutorial-passo">
+                        <span class="numero-passo">1º Passo:</span>
+                        <p>Durante o jogo, aparecerá o time que você selecionou, e você poderá escolher um dos personagens.</p>
+                    </div>
+        
+                    <div class="tutorial-passo">
+                        <span class="numero-passo">2º Passo:</span>
+                        <p>Você deve selecionar o personagem de acordo com a especificação: <b>VEL</b>(Velocidade), <b>CHU</b>(Chute), <b>PAS</b>(Passe), <b>DRI</b>(Drible), <b>FIS</b>(Fisico), <b>DEF</b>(Defesa), <b>VJ</b>(Visão de Jogo).</p>
+                    </div>
+        
+                    <div class="tutorial-passo">
+                        <span class="numero-passo">3º Passo:</span>
+                        <p>Depois de selecionar o personagem conforme a especificação, você jogará para ver se venceu. Se ganhar, a soma de seus pontos aumentará em um; se perder, permanecerá a mesma.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sistema de Música Global -->
+<audio id="musica-fundo" src="audio/BLUELOCK.mp3" loop></audio>
+
+<!-- Scripts -->
+<script src="menu-principal.js"></script>
+<script src="imagens.js"></script>
+<script src="config.js"></script>
+<script src="sistema-musica.js"></script>
+
+</body>
+</html>

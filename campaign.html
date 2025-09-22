@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue Lock - Campanha</title>
+    <link rel="icon" href="img/simbolo.png" type="image/png">
+    
+    <!-- Fontes (mesmas do menu principal) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="estilo.css">
+    <link rel="stylesheet" href="config.css">
+</head>
+<body class="fundo">
+
+    <!-- Barra de navegação consistente com o menu -->
+    <nav class="menu">
+        <div class="menu">
+            <img class="logo" src="img/simbolo.png" alt="logo">
+        </div>
+    </nav>
+
+    <!-- Botão de configurações (música e brilho) -->
+    <button class="button2" id="btn-config">
+        <img src="img/config.png" alt="">
+    </button>
+
+    <div class="game-container">
+        <!-- Tela de Seleção de Time -->
+        <div id="team-selection" class="menu-screen" style="display: none;">
+            <div class="selection-content">
+                <h2>Escolha seu Time Inicial</h2>
+                <p>Selecione um time para começar sua jornada no Blue Lock:</p>
+                
+                <div class="teams-grid">
+                    <div class="team-option" data-team="1">
+                        <div class="team-icon team-a" style="background-image: url('assets/time3.png')"></div>
+                        <h3>Manshine City</h3>
+                        <p>Velocidade, Força e Treino.</p>
+                    </div>
+                    <div class="team-option" data-team="2">
+                        <div class="team-icon team-b" style="background-image: url('assets/time2.webp')"></div>
+                        <h3>Bastard München</h3>
+                        <p>Estratégia e disciplina tática.</p>
+                    </div>
+                    <div class="team-option" data-team="3">
+                        <div class="team-icon team-c" style="background-image: url('assets/time5.webp')"></div>
+                        <h3>Ubers</h3>
+                        <p>Defesa sólida e contra-ataques.</p>
+                    </div>
+                    <div class="team-option" data-team="4">
+                        <div class="team-icon team-d" style="background-image: url('assets/time1.png')"></div>
+                        <h3>Barcha</h3>
+                        <p>Posse de bola, passes rápidos e dribles.</p>
+                    </div>
+                    <div class="team-option" data-team="5">
+                        <div class="team-icon team-e" style="background-image: url('assets/time4.webp')"></div>
+                        <h3>Paris X Gen</h3>
+                        <p>Criatividade e improviso.</p>
+                    </div>
+                </div>
+                
+                <button class="btn-play" onclick="confirmTeamSelection()">Confirmar Time</button>
+            </div>
+        </div>
+
+        <!-- Menu da Campanha -->
+        <div id="campaign-menu">
+            <header class="game-header">
+                <button class="back-btn" onclick="voltarParaMenu()">← Menu Principal</button>
+                <h1>Modo Campanha</h1>
+                <div class="player-info">
+                    Jogador: <span id="player-name">--</span>
+                </div>
+            </header>
+            
+            <div class="campaign-content">
+                <div class="campaign-path">
+                    <div class="level-node" data-level="1">
+                        <span>Time A</span>
+                        <div class="level-status"></div>
+                    </div>
+                    <div class="path-connector"></div>
+                    <div class="level-node" data-level="2">
+                        <span>Time B</span>
+                        <div class="level-status"></div>
+                    </div>
+                    <div class="path-connector"></div>
+                    <div class="level-node" data-level="3">
+                        <span>Time C</span>
+                        <div class="level-status"></div>
+                    </div>
+                    <div class="path-connector"></div>
+                    <div class="level-node" data-level="4">
+                        <span>Time D</span>
+                        <div class="level-status"></div>
+                    </div>
+                    <div class="path-connector"></div>
+                    <div class="level-node" data-level="5">
+                        <span>Time E</span>
+                        <div class="level-status"></div>
+                    </div>
+                </div>
+                
+                <div class="campaign-info">
+                    <h3>Seu Time: <span id="player-team-name">Nenhum</span></h3>
+                    <h3>Seu Deck: <span id="deck-count">0</span> cartas</h3>
+                    <button class="btn-play" onclick="viewDeck()">Ver Deck</button>
+                    <button class="btn-play" onclick="changeTeam()" style="margin-top: 10px;">Trocar Time</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Jogo -->
+        <div id="game-screen" style="display: none;">
+            <header class="game-header">
+                <button class="back-btn" onclick="backToCampaignMenu()">← Campanha</button>
+                <h1 id="current-team">Time A</h1>
+                <div class="score-display">Rodada: <span id="round-number">1</span></div>
+            </header>
+            
+            <div class="game-board">
+                <div class="player-area">
+                    <h2>Seu Time</h2>
+                    <div class="score-display">Pontuação: <span id="player-score">0</span></div>
+                    <div id="player-cards" class="cards-grid"></div>
+                </div>
+                
+                <div class="play-area">
+                    <div id="selected-stat" class="stat-display">Status: Aguardando...</div>
+                    <button id="play-round" class="btn-play">Jogar Rodada</button>
+                    <div id="round-result" class="result-display">Selecione uma carta</div>
+                </div>
+                
+                <div class="ia-area">
+                    <h2 id="enemy-team">Time A</h2>
+                    <div class="score-display">Pontuação: <span id="ia-score">0</span></div>
+                    <div id="ia-cards" class="cards-grid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Batalha -->
+        <div id="battle-screen" class="battle-screen">
+            <div class="battle-cards">
+                <div id="player-battle-card" class="battle-card"></div>
+                <div class="vs">VS</div>
+                <div id="ia-battle-card" class="battle-card"></div>
+            </div>
+        </div>
+
+        <!-- Tela de Recompensa -->
+       <div id="reward-screen" class="menu-screen reward-screen">
+  <div class="reward-content">
+    <h2>🎉 Vitória! 🎉</h2>
+    <p>Escolha uma carta para obter:</p>
+    <div id="reward-cards" class="cards-grid centered-grid"></div>
+    <p>Agora escolha uma carta do seu deck para substituir:</p>
+    <div id="replace-cards" class="cards-grid centered-grid"></div>
+    <div class="reward-buttons">
+      <button class="btn-play" id="btn-confirm-reward" disabled>Confirmar Troca</button>
+    </div>
+  </div>
+</div>
+
+        <!-- Tela de Deck -->
+       <div id="deck-screen" class="menu-screen deck-screen">
+  <div class="deck-content">
+    <h2>Seu Deck Atual</h2>
+    <div id="deck-cards" class="cards-grid centered-grid"></div>
+    <button class="back-btn" onclick="backToCampaignMenu()">Voltar</button>
+  </div>
+</div>
+
+    <!-- Modal de Configurações (mesmo do menu principal) -->
+    <div class="modal-config" id="modal-config">
+        <button class="fechar-config" id="fechar-config"></button>
+        <div class="config-conteudo">
+            <!-- Sidebar -->
+            <div class="config-sidebar">
+                <div class="config-categoria ativo" data-categoria="audio">
+                    <img src="img/som.png" alt="Áudio">
+                    <span>Áudio</span>
+                </div>
+                <div class="config-categoria" data-categoria="video">
+                    <img src="img/brilho.png" alt="Vídeo">
+                    <span>Vídeo</span>
+                </div>
+            </div>
+            
+            <!-- Conteúdo Principal -->
+            <div class="config-principal">
+                <!-- Seção de Áudio -->
+                <div class="config-secao ativo" id="secao-audio">
+                    <h2 class="config-titulo">Configurações de Áudio</h2>
+                    <div class="conteudo-secao">
+                        <div class="controle-audio">
+                            <label for="volume-musica">Volume da Música</label>
+                            <input type="range" id="volume-musica" min="0" max="100" value="70">
+                            <span id="valor-volume">70</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seção de Vídeo -->
+                <div class="config-secao" id="secao-video">
+                    <h2 class="config-titulo">Configurações de Vídeo</h2>
+                    <div class="conteudo-secao">
+                        <div class="controle-video">
+                            <label for="brilho-tela">Brilho da Tela</label>
+                            <input type="range" id="brilho-tela" min="20" max="100" value="80">
+                            <span id="valor-brilho">80</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sistema de Música Global -->
+    <audio id="musica-fundo" src="audio/BLUELOCK.mp3" loop></audio>
+
+    <!-- Scripts -->
+    <script src="sistema-musica.js"></script>
+    <script src="config.js"></script>
+    <script src="cartas.js"></script>
+    <script src="campaign.js"></script>
+</body>
+</html>

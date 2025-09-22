@@ -1,0 +1,244 @@
+
+.botao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    height: 100px;
+
+    margin-top: 6%; /* afasta do carrossel */
+}
+
+.seta {
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 100px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.seta img {
+    height: 100%;
+    width: auto;
+    display: block;
+    transition: transform 0.2s;
+}
+
+.seta:hover img {
+    transform: scale(1.1);
+}
+
+.seta:active {
+    transform: scale(0.95);
+}
+
+.seta:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+
+.seta:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+
+.opcoes-container {
+    position: relative;
+    width: 280px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Botões principais (Novo Jogo / Continuar) */
+.opcao {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    /* controlam a posição e o scale sem sobrescrever transform */
+    --tx: calc(-50% + 350px);
+    --scale: 1;
+
+    transform: translate(var(--tx), -50%) scale(var(--scale));
+    transform-origin: center;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+    color: black;
+    text-shadow: 0px -3px 2px #00319d;
+    font-size: 42px;
+    letter-spacing: 5px;
+    font-style: italic;
+    background: none;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    opacity: 0;
+    font-weight: 600;
+    z-index: 1;
+    pointer-events: none; /* inativos não recebem eventos */
+}
+
+
+.opcao.ativo {
+    --tx: -50%;         /* centraliza sem mexer no hover/scale */
+    --scale: 1;
+    opacity: 1;
+    z-index: 4;
+    pointer-events: auto; /* permite hover/click */
+}
+
+.opcao:not(.ativo) {
+    --tx: calc(-50% + 100px); /* Reduzido de 350px para 100px */
+}
+
+.opcao:hover {
+    --scale: 1.08; /* aumenta apenas o tamanho */
+}
+
+.opcao:active {
+    --scale: 0.95; /* efeito de 'apertar' */
+}
+
+
+.opcao.entrando-direita,
+.opcao.saindo-direita {
+    transform: translate(calc(-50% + 100px), -50%); /* Reduzido de 350px para 100px */
+    opacity: 0;
+}
+
+.opcao.entrando-esquerda,
+.opcao.saindo-esquerda {
+    transform: translate(calc(-50% - 100px), -50%); /* Reduzido de 350px para 100px */
+    opacity: 0;
+}
+
+
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: none;  
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+
+}
+
+.modal-conteudo {
+    background: #fff;
+    padding: 100px 60px;
+    border-radius: 15px;
+    text-align: center;
+    position: relative;
+    width: 40%;
+    border: 10px solid #00319d;
+}
+
+.modal-conteudo h2 {
+    margin-top: 0;
+    margin-bottom: 40px;    /* espaço abaixo do título */
+    text-shadow: 0px -3px 2px #000000;
+    font-size: 42px;
+    letter-spacing: 5px;
+    font-style: italic;
+    border-bottom: 5px solid #000000;
+    display: inline-block;
+    padding-bottom: 1px;
+    text-align: center;
+    align-items: center;
+}
+
+/* Campo de nome */
+#nome-jogador {
+    width: 60%;
+    max-width: 400px;
+    padding: 12px 3px;
+    font-size: 20px;
+    margin: 30px auto 50px auto;
+    display: block;
+    border: 2px solid #00319d;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* Container dos botões lado a lado */
+.modos-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px; /* espaço entre os botões */
+}
+
+
+.modo {
+    width: 200px;
+    padding: 18px 0;
+    font-size: 22px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    border-radius: 12px;
+    background-color: #00319d;
+    color: #fff;
+    transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease; /* adiciona animação da sombra */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Efeito quando passa o mouse */
+.modo:hover {
+    background-color: #002080;
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0);
+}
+
+
+.modo:active {
+    transform: scale(0.95);
+    box-shadow: 0 3px 8px rgba(0, 49, 157, 0.6) inset; /* sombra interna */
+}
+
+
+.ajuda-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #00319d;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 8px 16px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.4);
+    transition: 0.2s;
+}
+
+.ajuda-btn img {
+    width: 20px;
+    height: 20px;
+}
+
+.ajuda-btn:hover {
+    background: #002080;
+    transform: scale(1.05);
+}

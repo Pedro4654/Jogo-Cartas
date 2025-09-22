@@ -1,0 +1,47 @@
+/* Container do carrossel */
+.imgs {
+    position: relative;
+    width: 100%;
+    max-width: 1300px; /* limite opcional */
+    height: 530px;
+    margin: 0 auto; /* centraliza */
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+/* imagens */
+.imgs img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* <-- garante que o centro da imagem fique visível */
+    border-radius: 20px;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    margin-top: 4%;
+}
+
+
+.imgs img.ativo {
+    opacity: 1;
+    z-index: 2;
+}
+
+
+.area-clique {
+    position: absolute;
+    top: 0;
+    width: 5%;   /* só pega uma parte do canto, não metade da tela */
+    height: 100%;
+    cursor: pointer;
+    z-index: 3;
+}
+
+.area-esquerda {
+    left: 0;
+}
+
+.area-direita {
+    right: 0;
+}
